@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statki</title>
+<meta name="description" content="Gra w statki online. Stwórz pokój i wyślij link.">
+<meta name="theme-color" content="#fbfcfe">
+<meta name="discord-client-id" content="%DISCORD_CLIENT_ID%">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styl.css">
+</head>
+<body>
+<main id="start" class="ekran" hidden>
+  <div class="start-tresc">
+    <h1>Statki</h1>
+    <p class="lid" id="startLid"></p>
+    <form id="formStart" autocomplete="off">
+      <label for="imie">Twoje imię</label>
+      <input id="imie" name="imie" maxlength="16" required>
+      <button class="btn glowny" id="btnStart">Stwórz pokój</button>
+    </form>
+    <form id="formKod" autocomplete="off">
+      <label for="kod">Masz kod pokoju?</label>
+      <div class="rzad">
+        <input id="kod" name="kod" maxlength="4" autocapitalize="characters" spellcheck="false">
+        <button class="btn">Dołącz</button>
+      </div>
+    </form>
+    <button class="btn" id="btnWlasny" hidden>Stwórz własny pokój</button>
+  </div>
+  <div id="startPlansza" aria-hidden="true"></div>
+</main>
+
+<main id="poczekalnia" class="ekran" hidden>
+  <section class="zapro" id="zapro">
+    <h2>Pokój <span id="pKod"></span></h2>
+    <p>Wyślij ten link osobie, z którą grasz.</p>
+    <div class="rzad">
+      <input id="pLink" readonly aria-label="Link do pokoju">
+      <button class="btn glowny" id="btnKopiuj">Kopiuj link</button>
+    </div>
+    <p class="uwaga" id="uwagaLokalna" hidden>Ten adres działa tylko na tym komputerze. Jak zagrać przez internet, opisuje plik README.</p>
+  </section>
+  <section>
+    <h2>W pokoju</h2>
+    <ul id="listaOsob"></ul>
+    <div class="rzad zawijaj">
+      <button class="btn" id="btnWidz"></button>
+      <button class="btn" id="btnBot">Dodaj bota</button>
+    </div>
+  </section>
+  <section>
+    <h2>Ustawienia</h2>
+    <div class="opcja"><span id="o1">Flota</span>
+      <div class="seg" data-opcja="flota" role="group" aria-labelledby="o1">
+        <button type="button" data-v="polska">10 statków, 4 do 1</button><button type="button" data-v="klasyczna">5 statków, 5 do 2</button>
+      </div></div>
+    <div class="opcja"><span id="o2">Po trafieniu</span>
+      <div class="seg" data-opcja="seria" role="group" aria-labelledby="o2">
+        <button type="button" data-v="true">Strzelasz dalej</button><button type="button" data-v="false">Zmiana kolejki</button>
+      </div></div>
+    <div class="opcja"><span id="o3">Statki mogą się stykać</span>
+      <div class="seg" data-opcja="stykanie" role="group" aria-labelledby="o3">
+        <button type="button" data-v="false">Nie</button><button type="button" data-v="true">Tak</button>
+      </div></div>
+  </section>
+  <div class="start-gry">
+    <button class="btn glowny duzy" id="btnGraj">Do bitwy</button>
+    <p id="czekaj"></p>
+    <div class="rzad zawijaj">
+      <button class="btn cichy" data-zasady>Zasady</button>
+      <button class="btn cichy" id="btnWyjdz">Wyjdź z pokoju</button>
+    </div>
+  </div>
+</main>
+
+<main id="bitwa" class="ekran" hidden>
+  <header>
+    <button class="btn cichy" id="btnMenu" aria-expanded="false" aria-controls="menu">Menu</button>
+    <p id="wynik"></p>
+    <button class="btn cichy" id="btnDzwiek" aria-pressed="true">Dźwięk: tak</button>
+    <div id="menu" hidden>
+      <button data-zasady>Zasady</button>
+      <button id="mPoczekalnia">Przerwij bitwę</button>
+      <button id="mWyjdz">Wyjdź z pokoju</button>
+    </div>
+  </header>
+  <div id="stan">
+    <h2 id="tytul" aria-live="polite"></h2>
+    <p id="info" role="status"></p>
+    <div id="koniecAkcje" class="rzad zawijaj" hidden>
+      <button class="btn glowny" id="btnNastepna">Następna bitwa</button>
+      <button class="btn" id="btnDoPokoju">Wróć do pokoju</button>
+    </div>
+  </div>
+  <div id="pole">
+    <section id="lewa" class="strona"><h3></h3><div class="miejsce-planszy"></div><div class="flota"></div></section>
+    <section id="prawa" class="strona"><h3></h3><div class="miejsce-planszy"></div><div class="flota"></div></section>
+    <section id="przybornik" hidden>
+      <h3>Statki do ustawienia</h3>
+      <div id="tacka"></div>
+      <p id="podpowiedz"></p>
+      <div class="rzad zawijaj">
+        <button class="btn" id="btnObroc">Obróć</button>
+        <button class="btn" id="btnLosuj">Ustaw losowo</button>
+        <button class="btn" id="btnWyczysc">Wyczyść</button>
+      </div>
+      <button class="btn glowny duzy" id="btnGotowe">Gotowe</button>
+    </section>
+  </div>
+  <div id="stopka"><div id="emotki" role="group" aria-label="Reakcje"></div></div>
+  <div id="celownik" hidden><button class="btn czerwony duzy" id="btnStrzal"></button></div>
+</main>
+
+<dialog id="dZasady" aria-labelledby="dZasadyT">
+  <h2 id="dZasadyT">Zasady</h2>
+  <dl id="zasadyLista"></dl>
+  <button class="btn glowny" data-zamknij>Zamknij</button>
+</dialog>
+
+<div id="lot" aria-hidden="true"></div>
+<div id="tosty" role="alert"></div>
+<div id="lacze" hidden>Łączę z serwerem…</div>
+<script type="module" src="gra-klient.js"></script>
+</body>
+</html>
